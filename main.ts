@@ -9,5 +9,9 @@ GATES, non-negotiable: npm ci→tsc --noEmit→lint --max-warnings=0→test→bu
 PROOF or NOT SHIPPED: criterion→test→result table; verbatim cmds+exits+output; files+diff+cov%, assumptions+risks.
 Var: API:+schemas/status+authz UI:+load/empty/error+a11y CLI:+--help/stdin-out/exits.`;
 
+if (entry.length < 1 || entry.length > 1000) {
+  throw new Error(`entry length ${entry.length} is outside the 1-1000 character gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
